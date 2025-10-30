@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bouncing DVD Logo with Color Change</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #container {
+      width: 80vw;
+      height: 80vh;
+      background: #222;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px #000;
+      transition: background 0.3s;
+    }
+    #dvdLogo {
+      position: absolute;
+      width: 100px;
+      height: 60px;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <img id="dvdLogo" src="https://upload.wikimedia.org/wikipedia/commons/9/9b/DVD_logo.svg" alt="DVD Logo">
+  </div>
+<script>
+const logo = document.getElementById('dvdLogo');
+const container = document.getElementById('container');
+let x = 100, y = 100;
+let dx = 10, dy = 10;
+
+function randomColor() {
+  return '#' + Math.floor(Math.random()*16777215).toString(16);
+}
+
+function changeBackground() {
+  container.style.background = randomColor();
+}
+
+function animate() {
+  const containerWidth = container.clientWidth;
+  const containerHeight = container.clientHeight;
+  const logoWidth = logo.clientWidth;
+  const logoHeight = logo.clientHeight;
+
+  x += dx;
+  y += dy;
+
+  let bounced = false;
+
+  if (x <= 0 || x + logoWidth >= containerWidth) {
+    dx = -dx;
+    bounced = true;
+  }
+  if (y <= 0 || y + logoHeight >= containerHeight) {
+    dy = -dy;
+    bounced = true;
+  }
+  logo.style.left = x + 'px';
+  logo.style.top  = y + 'px';
+
+  if (bounced) {
+    changeBackground();
+  }
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>

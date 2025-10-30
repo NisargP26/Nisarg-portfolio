@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nisarg Patel | Frontend Developer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #f7f9fc;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0078d7, #005fa3);
+      color: white;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    header h2 {
+      font-weight: 400;
+      font-size: 1.2rem;
+      margin: 0.4rem 0 1rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin: 0.3rem 0;
+    }
+    
+     
+    .contact a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 0.5rem;
+      font-weight: 500;
+    }
+
+    .contact a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 850px;
+      background: #ffffff;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .container h3 {
+      color: #0078d7;
+      margin-bottom: 0.8rem;
+      font-size: 1.5rem;
+    }
+
+    .container p {
+      color: #444;
+      font-size: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    
+    .container:hover{
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);   
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #0078d7;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #005fa3;
+    }
+
+    .skills-section {
+      max-width: 900px;
+      margin: 2.5rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .skills-card {
+      background: #ffffff;
+      padding: 1.8rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skills-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .skills-card h3 {
+      color: #0078d7;
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .skills-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .skills-card li {
+      padding: 0.4rem 0;
+      color: #333;
+      font-size: 1rem;
+      border-bottom: 1px solid #f1f1f1;
+    }
+
+    .skills-card li:last-child {
+      border-bottom: none;
+    }
+    
+    .projects-section {
+      max-width: 1100px;
+      margin: 3rem auto;
+      padding: 2rem 1rem;
+      text-align: center;
+      padding-bottom: 120px;
+    }
+
+    .section-title {
+      color: #0078d7;
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      justify-items: center;
+    }
+
+    .project-card {
+      perspective: 1200px;
+      cursor: pointer;
+      width: 100%;
+      max-width: 320px;
+      height: 240px;
+    }
+
+    .project-inner {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+      border: 1.2px solid #d4af37;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      background: #fff;
+    }
+
+    .project-card.flipped .project-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* FRONT + BACK SIDES */
+    .project-front,
+    .project-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      backface-visibility: hidden;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* FRONT SIDE */
+    .project-front img {
+      width: 100%;
+      height: 68%;
+      object-fit: cover;
+      border-bottom: 2px solid #d4af37;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+    }
+
+    .project-front h3 {
+      margin: 0.8rem 0;
+      font-size: 1.2rem;
+      color: #333;
+    }
+
+    /* BACK SIDE */
+    .project-back {
+      transform: rotateY(180deg);
+      justify-content: space-between;
+      padding: 1.2rem;
+      background: #fffaf0;
+      box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.1);
+    }
+
+    .project-back p {
+      color: #444;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+      text-align: left;
+    }
+
+    .btn-details {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #d4af37;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.3s ease;
+    }
+
+    .btn-details:hover {
+      background: #b6912a;
+    }
+
+    /* HOVER POLISH */
+    .project-card:hover .project-inner {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 600px) {
+      .project-inner {
+        height: 300px;
+      }
+
+      .project-front h3 {
+        font-size: 1.05rem;
+      }
+
+      .project-back p {
+        font-size: 0.9rem;
+      }
+    }
+    .footer{
+      text-align: center;
+      padding: 1.5rem;
+      background: #0078d7;
+      color: white;
+      width: 100%;
+      bottom: 0;
+    }
+
+    .footer p{
+      margin: 0;
+      font-size: 1rem;
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nisarg Patel</h1>
+    <h2>Frontend Developer (Fresher)</h2>
+    <p>📍 Dungri, Valsad, Gujarat</p>
+    <p class="contact">
+      ✉️ <a href="mailto:nisargpatel1620@gmail.com">nisargpatel1620@gmail.com</a> |
+      📞 <a href="tel:+917861808109">7861808109</a>
+    </p>
+  </header>
+
+  <div class="container">
+    <h3>About Me</h3>
+    <p>
+      I’m a motivated and curious B.Sc. student in Computer Applications & IT, 
+      passionate about learning frontend development and web technologies. 
+      My goal is to create user-friendly and accessible web experiences while 
+      constantly improving my technical and creative skills.
+    </p>
+    <p>
+      I believe in staying adaptable, communicating effectively, and contributing 
+      positively to any team I join. I’m currently seeking opportunities to apply 
+      my knowledge, learn from professionals, and grow in the tech field.
+    </p>
+    <a href="/Nisarg Patel Resume.pdf" class="btn" target="_blank">📄 View Resume</a>
+  </div>
+   
+  <div class="skills-section">
+    <div class="skills-card">
+      <h3>🤝 Soft Skills</h3>
+      <ul>
+        <li>Communication & Networking</li>
+        <li>Team work</li>
+        <li>Adaptability & Willingness to Learn</li>
+        <li>Polite and Professional Interaction</li>
+        <li>Curious learner</li>
+      </ul>
+    </div>
+
+    <div class="skills-card">
+      <h3>💻 Technical Skills</h3>
+      <ul>
+        <li>Frontend: HTML, CSS, JavaScript (Basic)</li>
+        <li>Programming: C# (Basic)</li>
+        <li>Tools: Visual Studio, VS Code (still learning)</li>
+        <li>Basic UI/UX info</li>
+        <li>Networking </li>
+        <li>Basic Web Design (Static Websites)</li>
+      </ul>
+    </div>
+  </div>
+
+<div class="projects-section">
+  <h2 class="section-title">🧩 Projects</h2>
+
+  <div class="projects-grid">
+    
+    <div class="project-card" onclick="this.classList.toggle('flipped')">
+      <div class="project-inner">
+        <div class="project-front">
+          <img src="Imgs/DVD.jpeg" alt="Project 1 Screenshot">
+          <h3>Hitpannel</h3>
+        </div>
+        <div class="project-back">
+          <p>
+            Basic DVD logo hitting screen app that simulates the classic 
+            bouncing DVD logo using HTML, CSS, and JavaScript.
+          </p>
+          <a href="/Hitpannel.html" class="btn-details">View Details</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card" onclick="this.classList.toggle('flipped')">
+      <div class="project-inner">
+        <div class="project-front">
+          <img src="Imgs/Blue.jpeg" alt="Project 2 Screenshot">
+          <h3>Watch Brand Website</h3>
+        </div>
+        <div class="project-back">
+          <p>
+            A static website for a luxury watch brand showcasing collections, 
+            events, and brand story using HTML and CSS.
+          </p>
+          <a href="/WBIndex.html" class="btn-details">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script>
+
+  document.addEventListener('click', function(e) {
+    const cards = document.querySelectorAll('.project-card');
+    cards.forEach(card => {
+      if (!card.contains(e.target)) {
+        card.classList.remove('flipped');
+      }
+    });
+  });
+</script>
+
+ <div class="footer">
+    <p>Thank you for visiting</p>
+  </div>
+</body>
+</html>

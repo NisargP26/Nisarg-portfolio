@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timeless Luxury Watches</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="WBstyle.css">
+</head>
+<body>
+<div id="loading-screen">
+  <div class="clock-loader">
+    <div class="clock-face">
+      <div class="hand hour"></div>
+      <div class="hand minute"></div>
+      <div class="hand second"></div>
+    </div>
+  </div>
+  <audio id="tick-audio" src="https://open.spotify.com/track/0FIDCNYYjNvPVimz5icugS?si=c1ad6f6842744569" preload="auto"></audio>
+</div>
+    <header>
+        <div class="header-bg">
+            <div class="header-overlay">
+                <img src="Imgs/Watch Big Silk Black Banner Background, Watch Poster, Brand Watch, Watch Advertising Design Background Image And Wallpaper for Free Download.jpeg" class ="header-image" alt="Luxury Watch">
+                <h1 class="brand">Timeless</h1>
+                <nav>
+                    <a href="#collection">Collection</a>
+                    <a href="#events">Events</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="header-desc">
+                    <p>Exquisite watches, designed to convey the love.<br>
+                        Experience artistry and innovation every moment.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="designer-showcase" id="collection">
+        <h2>Designer Showcase</h2>
+        <div class="showcase-gallery">
+            <div class="showcase-watch">
+                <img src="Imgs/Pure metal.jpeg" alt="Classic Watch">
+                <div class="watch-desc">
+                    <h3>Classic Silver</h3>
+                    <span>Elegance redefined.</span>
+                </div>
+            </div>
+            <div class="showcase-watch">
+                <img src="Imgs/Rolex Oyster.jpeg" alt="Leather Watch">
+                <div class="watch-desc">
+                    <h3>Leather Elite</h3>
+                    <span>Tradition of sophistication.</span>
+                </div>
+            </div>
+            <div class="showcase-watch">
+                <img src="Imgs/5bcce18e-a6a3-406c-871a-e0e5559198a9.jpeg" alt="Minimal Black">
+                <div class="watch-desc">
+                    <h3>Minimal Black</h3>
+                    <span>Modern classic.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="events" id="events">
+        <h2>Upcoming Events</h2>
+        <div class="event-list">
+            <div class="event-card">
+                <div class="event-date">Nov 24, 2025</div>
+                <div class="event-info">
+                    <h3>Exclusive Watch Launch</h3>
+                    <p>Join our private event for the unveiling of our newest masterpiece—limited seats only.</p>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-date">Dec 10, 2025</div>
+                <div class="event-info">
+                    <h3>Designer Meet & Greet</h3>
+                    <p>Meet the creative minds behind Timeless and discover the inspiration for each collection.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Our Philosophy</h2>
+        <p>
+            Timeless isn’t just a watch—it's an experience.<br>
+            Each piece is meticulously designed, fusing modern materials with time-honored techniques.<br>
+            Our collections reflect passion, precision, and individuality.
+        </p>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+    </section>
+    <script>
+window.addEventListener('DOMContentLoaded', function() {
+  var loadingScreen = document.getElementById('loading-screen');
+  var tickAudio = document.getElementById('tick-audio');
+  tickAudio.loop = true;
+  tickAudio.volume = 0.3;
+  tickAudio.play().catch(function(){});
+
+  
+  setTimeout(function() {
+    
+    loadingScreen.style.opacity = '0';
+    setTimeout(function() {
+      loadingScreen.style.display = 'none';
+      tickAudio.pause();
+      tickAudio.currentTime = 0;
+    }, 600);
+  }, 2000);
+});
+</script>
+
+    <footer>
+        <p>&copy; 2025 Timeless Watches. All rights reserved.</p>
+    </footer>
+</body>
+</html>
